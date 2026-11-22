@@ -707,3 +707,26 @@ toujours : première rafale, pause, cas exclus, source lue d'une traite. La lign
 « …then a trickle that keeps it there ») : 100 octets d'un coup, 110 après 1 s jouée, toujours 110
 à 60 s, 120 à 61 s, puis tout le fichier. Le test échouait avec les paquets. **Pas encore vu sur la
 barre** à cette date.
+
+#### Suite 2026-11-21 (soir) — l'envoi au rythme de la lecture est retiré
+
+Le flux continu a bien tourné sur la vraie barre : l'octet remis à la coupure correspond à environ
+10 min d'avance. La barre s'est pourtant mise en veille **15 min pile** après le `LOAD`. Le même
+mix, converti en MP3 par la voie `raw: false` (taille annoncée, plages acceptées), s'est coupé lui
+aussi 15 min après la dernière action sur la barre : ce jour-là, un appui sur son bouton de volume
+avait relancé la minuterie. Une radio Icecast sans fin, annoncée `LIVE` ou non, tient.
+
+Conclusion à cette date : la barre se met en veille **15 min après sa dernière action** (un `LOAD`,
+un bouton) pendant la lecture d'un média **fini**, quels que soient le trafic, le format (AAC ou
+MP3) et la déclaration `LIVE`. Seul un flux sans durée l'en empêche. L'envoi au rythme de la lecture
+n'y change rien : il est **retiré**, et `player.ts` et son test reviennent à leur état d'avant
+d46071c9. Les deux sous-sections précédentes restent comme historique des essais. La ligne `player
+closed the connection before the end` redonne l'octet lu à la source.
+
+Pistes non essayées :
+- `media_player.set_volume` au même niveau, envoyé par Kasbah toutes les 10 min pendant un mix :
+  à voir si une commande réseau relance la minuterie comme le bouton.
+- Un titre YouTube de plus de 15 min lancé depuis l'appli YouTube du téléphone (récepteur natif) :
+  à comparer avec le récepteur par défaut.
+
+En attendant, la parade est de désactiver la veille automatique de la barre.

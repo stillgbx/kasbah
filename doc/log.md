@@ -7,6 +7,15 @@ Entrées les plus récentes en haut. Une session = une entrée.
 > Pour remonter plus loin : chercher (`Grep`) un nom de page, un fichier ou un mot-clé dans `log/`, plutôt que lire les archives ; la date de mise à jour d'une page donne le mois à ouvrir. Mois précédent : [log/2026-10.md](log/2026-10.md).
 <!-- log-nav:end -->
 
+## [2026-11-21] update | Veille d'une barre : l'envoi au rythme de la lecture est retiré
+
+**Trigger** : le flux continu et le MP3 n'empêchent pas la veille ; la barre dort 15 min après sa dernière action sur tout média fini.
+
+**Pages modified** :
+- `1_architecture/1_6_lecteur-musique.md` - suite 2026-11-21 (soir) : essais du flux continu et du MP3, conclusion, retrait de l'envoi au rythme de la lecture, pistes non essayées.
+
+**Index** : catalogue inchangé (page déjà datée du jour), index.md à jour.
+
 ## [2026-11-21] update | Veille d'une barre : les paquets ne suffisent pas, le relais envoie en continu
 
 **Trigger** : sur la vraie barre, les paquets de 5 min n'empêchent pas la veille à 15 min ; une radio annoncée comme un fichier tient : c'est le flux continu qui compte.
